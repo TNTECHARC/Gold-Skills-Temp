@@ -4,14 +4,52 @@ using namespace vex;
 using signature = vision::signature;
 using code = vision::code;
 
-// A global instance of brain used for printing to the V5 Brain screen.
-brain  Brain;
+#include "robot-config.h"
 
-//The motor constructor takes motors as (port, ratio, reversed), so for example
-//motor LeftFront = motor(PORT1, ratio6_1, false);
+////////////// DO NOT REMOVE //////////////
 
-//Add your devices below, and don't forget to do the same in robot-config.h:
+// Defines the Brain and Controller
+brain Brain;
+controller Controller1;
 
+///////////////////////////////////////////
+
+//////////// Intake Motors ////////////
+
+motor intake = motor(PORT1, ratio6_1, true);
+
+motor chainIntake1 = motor(PORT4, ratio18_1, true);
+motor chainIntake2 = motor(PORT16, ratio18_1, false);
+
+motor outtake = motor(PORT5, ratio6_1, true);
+
+///////////////////////////////////////////
+
+//////////// Drive Train Motors ////////////
+
+motor R1 = motor(PORT20, ratio6_1, false);
+motor R2 = motor(PORT19, ratio6_1, false);
+motor R3 = motor(PORT18, ratio6_1, false);
+motor R4 = motor(PORT17, ratio6_1, true);
+motor L1 = motor(PORT10, ratio6_1, true);
+motor L2 = motor(PORT9, ratio6_1, true);
+motor L3 = motor(PORT8, ratio6_1, true);
+motor L4 = motor(PORT7, ratio6_1, false);
+
+///////////////////////////////////////////
+
+//////////// Odometry Sensors ////////////
+//TODO: CHANGE THE NAMES OF THESE
+rotation forwardR = rotation(PORT9);
+rotation lateral = rotation(PORT2);
+
+/////////////////////////////////////////
+
+//////////// Inertial Sensors ////////////
+
+inertial gyro1 = inertial(PORT20);
+
+/////////////////////////////////////////
 
 void vexcodeInit( void ) {
   // nothing to initialize

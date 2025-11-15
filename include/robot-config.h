@@ -1,12 +1,34 @@
+#pragma once
+
+#include "vex.h"
+
 using namespace vex;
+using signature = vision::signature;
+using code = vision::code;
 
 extern brain Brain;
+extern controller Controller1;
 
-//To set up a motor called LeftFront here, you'd use
-//extern motor LeftFront;
+extern motor intake;
+extern motor chainIntake1;
+extern motor chainIntake2;
+extern motor outtake;
 
-//Add your devices below, and don't forget to do the same in robot-config.cpp:
+extern motor R1;
+extern motor R2;
+extern motor R3;
+extern motor R4;
+extern motor L1;
+extern motor L2;
+extern motor L3;
+extern motor L4;
 
+extern motor_group rightDrive;
+extern motor_group leftDrive;
 
+extern rotation forwardR;
+extern rotation lateral;
+
+extern inertial gyro1;
 
 void  vexcodeInit( void );
